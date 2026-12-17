@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel — Frame</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <main class="login" id="login-view">
+    <form class="panel" id="login-form">
+      <a class="wordmark" href="/">FRAME<span>/</span></a>
+      <h1>Entrar no painel</h1>
+      <label>E-mail<input name="email" type="email" required autocomplete="username" /></label>
+      <label>Senha<input name="password" type="password" required autocomplete="current-password" /></label>
+      <button class="btn" type="submit">Entrar</button>
+      <p class="hint" id="login-msg"></p>
+    </form>
+  </main>
+
+  <div id="app-view" hidden>
+    <header class="bar">
+      <a class="wordmark" href="/">FRAME<span>/</span></a>
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="videos" class="active">Vídeos</button>
+        <button role="tab" data-tab="photos">Fotos</button>
+        <button role="tab" data-tab="messages">Mensagens</button>
+      </nav>
+      <div class="who"><span id="who"></span><button class="link" id="logout">Sair</button></div>
+    </header>
+
+    <main class="wrap">
+      <!-- VÍDEOS -->
+      <section id="tab-videos" class="tab">
+        <h2>Vídeos</h2>
+        <form class="panel grid-form" id="video-form">
+          <input type="hidden" name="id" />
+          <label>Título<input name="title" required maxlength="120" /></label>
+          <label>Categoria
+            <select name="category"><option>Filme autoral</option><option>Branded content</option><option>Documentário</option></select>
+          </label>
+          <label>Ano<input name="year" required maxlength="4" placeholder="2025" /></label>
+          <label>Duração<input name="duration" maxlength="8" placeholder="02:30" /></label>
+          <label class="wide">Link do vídeo (YouTube ou Vimeo)<input name="video_url" type="url" placeholder="https://youtu.be/..." /></label>
+          <label class="wide">Imagem de capa<input name="file" type="file" accept="image/*" /></label>
+          <label class="wide">…ou link da imagem<input name="image_url" type="url" placeholder="https://..." /></label>
+          <label>Ordem<input name="position" type="number" value="0" /></label>
+          <label class="check"><input name="published" type="checkbox" checked /> Publicado no site</label>
+          <div class="wide actions">
+            <button class="btn" type="submit">Salvar vídeo</button>
+            <button class="btn ghost" type="button" data-reset="video-form">Limpar</button>
+          </div>
+        </form>
+        <ul class="rows" id="video-list"></ul>
+      </section>
+
+      <!-- FOTOS -->
+      <section id="tab-photos" class="tab" hidden>
+        <h2>Fotos</h2>
+        <form class="panel grid-form" id="photo-form">
+          <input type="hidden" name="id" />
+          <label>Título<input name="title" required maxlength="120" /></label>
+          <label>Categoria
+            <select name="category"><option>Retrato</option><option>Eventos</option><option>Urbano</option></select>
+          </label>
+          <label class="wide">Foto<input name="file" type="file" accept="image/*" /></label>
+          <label class="wide">…ou link da imagem<input name="image_url" type="url" placeholder="https://..." /></label>
+          <label>Ordem<input name="position" type="number" value="0" /></label>
+          <label class="check"><input name="published" type="checkbox" checked /> Publicada no site</label>
+          <div class="wide actions">
+            <button class="btn" type="submit">Salvar foto</button>
+            <button class="btn ghost" type="button" data-reset="photo-form">Limpar</button>
+          </div>
+        </form>
+        <ul class="rows" id="photo-list"></ul>
+      </section>
+
+      <!-- MENSAGENS -->
+      <section id="tab-messages" class="tab" hidden>
+        <h2>Mensagens do formulário</h2>
+        <ul class="rows messages" id="message-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
